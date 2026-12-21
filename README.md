@@ -2,20 +2,20 @@
 
 ## Objective
 
-Design, deploy, and automate a hybrid Security Operations Center (SOC) home lab that collects Windows endpoint telemetry, detects credential-dumping activity (Mimikatz, MITRE ATT&CK `T1003`), enriches indicators of compromise (IOCs) through VirusTotal, creates triage-ready alerts in TheHive 5, and notifies a SOC analyst via email.
+Design, deploy, and automate a hybrid Security Operations Center (SOC) home lab that collects Windows endpoint telemetry, detects credential-dumping activity (Mimikatz, MITRE ATT&CK `T1003`), enriches indicators of compromise (IOCs) through VirusTotal, creates triage-ready alerts in TheHive, and notifies a SOC analyst via email.
 
-Unlike a fully cloud-hosted deployment, this lab runs the **Windows 10 endpoint**, **Wazuh Manager**, and **TheHive 5** locally on virtual machines while **Shuffle SOAR**, **VirusTotal**, and **email alerting** run in the cloud. An **ngrok** HTTPS tunnel securely bridges the gap so Shuffle Cloud can reach the local TheHive API without exposing raw private IPs.
+Unlike a fully cloud-hosted deployment, this lab runs the **Windows 10 endpoint**, **Wazuh Manager**, and **TheHive** locally on virtual machines while **Shuffle SOAR**, **VirusTotal**, and **email alerting** run in the cloud. An **ngrok** HTTPS tunnel securely bridges the gap so Shuffle Cloud can reach the local TheHive API without exposing raw private IPs.
 
 ---
 
 ## Skills Learned
 
-- Designing hybrid SOC network & data-flow architecture diagrams (local VMs + cloud SOAR + tunnel boundary)
-- Deploying and configuring **Wazuh** (SIEM/XDR) and **TheHive 5** (Cassandra + Elasticsearch) on local Linux VMs
-- Installing and tuning **Sysmon** on Windows 10 for process-creation telemetry (Event ID `1`)
+- Designing hybrid SOC network & data-flow architecture diagrams (local VMs + cloud SOAR + tunnel boundary).
+- Deploying and configuring **Wazuh** (SIEM/XDR) and **TheHive** (Cassandra + Elasticsearch) on local Linux VMs.
+- Installing and tuning **Sysmon** on Windows 10.
 - Writing custom **Wazuh detection rules** in `local_rules.xml` targeting `OriginalFileName` (evasion-resistant detection mapped to MITRE ATT&CK `T1003`)
 - Enabling Wazuh full log archiving (`<logall>`, Filebeat `archives`, `wazuh-archives-*` index pattern)
-- Building automated SOAR workflows in **Shuffle** with webhooks, regex hash parsing, REST API integration, and email notifications
+- Building automated SOAR workflows in **Shuffle** with webhooks, regex hash parsing and email notifications
 - Exposing a local lab service safely to a cloud SOAR platform using an **ngrok** HTTPS tunnel
 - Troubleshooting real-world integration failures (Elasticsearch JVM memory, Shuffle webhook URL formatting, VirusTotal API v3 endpoint mismatch)
 
@@ -28,7 +28,7 @@ Unlike a fully cloud-hosted deployment, this lab runs the **Windows 10 endpoint*
 | **VirtualBox** | Local Host | Hypervisor running the Windows 10, Wazuh, and TheHive virtual machines |
 | **Windows 10 + Sysmon** | Local VM | Target endpoint generating rich process-creation telemetry (Event ID `1`) |
 | **Wazuh (SIEM / XDR)** | Local VM | Collects agent logs, triggers custom detection rule `100002`, and sends alerts to Shuffle via webhook |
-| **TheHive 5** | Local VM (Port `9000`) | Case management system receiving enriched alerts from Shuffle |
+| **TheHive** | Local VM (Port `9000`) | Case management system receiving enriched alerts from Shuffle |
 | **ngrok** | Local VM / Host → Edge | Creates a public HTTPS domain that forwards Shuffle Cloud requests to local TheHive (`localhost:9000`) |
 | **Shuffle** | Cloud (`shuffle.io`) | SOAR platform orchestrating webhook ingestion, hash extraction, enrichment, case creation, and email |
 | **VirusTotal API v3** | Cloud | Threat intelligence enrichment returning file hash reputation scores |
@@ -37,50 +37,18 @@ Unlike a fully cloud-hosted deployment, this lab runs the **Windows 10 endpoint*
 
 ---
 
-## Architecture Diagram
-
-```mermaid
-flowchart LR
-    subgraph LOCAL["Local Host / Virtual Network (Private IPs)"]
-        WIN["Windows 10 VM (Sysmon + Wazuh Agent)"]
-        WAZ["Wazuh Manager VM (SIEM / XDR)"]
-        HIVE["TheHive 5 VM (Port 9000)"]
-        NGROK["ngrok Tunnel (Public HTTPS -> Port 9000)"]
-    end
-
-    subgraph CLOUD["Cloud / Internet"]
-        SHU["Shuffle SOAR (Cloud)"]
-        VT["VirusTotal API v3"]
-        MAIL["Email Service"]
-        ANALYST["SOC Analyst"]
-    end
-
-    WIN -->|"1. Send Telemetry (LAN)"| WAZ
-    WAZ -->|"2. Alert Webhook (Outbound HTTPS)"| SHU
-    SHU -->|"3. Query SHA-256"| VT
-    VT -->|"4. Reputation Score"| SHU
-    SHU -->|"5. Create Alert (HTTPS to ngrok)"| NGROK
-    NGROK -->|"6. Forward to localhost:9000"| HIVE
-    SHU -->|"7. Alert Email"| MAIL
-    MAIL -->|"8. Notify Analyst"| ANALYST
-```
-
-> **Figure 1:** Hybrid SOC Automation architecture diagram showing local VMs, outbound webhook flow, and the ngrok tunnel enabling Shuffle Cloud to create alerts in local TheHive 5.
-
-*Replace with your exported draw.io image:* `<!-- ![Figure 1: Hybrid SOC Architecture Diagram](screenshots/01-architecture-diagram.png) -->`
-
----
-
 ## Steps
 
 ### Step 1 — Architecture & Data Flow Diagram
 
-1. Mapped out the logical architecture in **draw.io**, separating **Local Virtual Network** and **Cloud / Internet** boundaries.
+1. Used Gemini AI to create a workflow diagram specific to the SOC-Automation project.
 2. Positioned **ngrok** on the boundary to illustrate how Shuffle Cloud reaches the local TheHive API (port `9000`) while outbound alerts from Wazuh go straight to Shuffle over HTTPS.
-3. Color-coded each step: telemetry (gray), outbound alert webhook (blue), IOC enrichment (green), inbound tunnel to TheHive (purple), and analyst notification (orange).
 
-*Add your screenshot here with a caption:*
-> **Figure 1:** Logical diagram built in draw.io.
+
+<img width="1931" height="334" alt="workflow1" src="https://github.com/user-attachments/assets/0c77dd0a-6af7-4f95-9097-2eb3f7529b58" />
+
+
+> **Figure 1:** Workflow Diagram.
 
 ---
 
