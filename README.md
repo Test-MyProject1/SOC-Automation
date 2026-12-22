@@ -33,7 +33,7 @@ Unlike a fully cloud-hosted deployment, this lab runs the **Windows 10 endpoint*
 | **Shuffle** | Cloud (`shuffle.io`) | SOAR platform orchestrating webhook ingestion, hash extraction, enrichment, case creation, and email |
 | **VirusTotal API v3** | Cloud | Threat intelligence enrichment returning file hash reputation scores |
 | **Email Service** | Cloud | Delivers analyst alert notifications (and optional approval prompts for Active Response) |
-| **draw.io** | Browser | Logical architecture and data-flow diagramming |
+| **mermaid** | Browser | Logical architecture and data-flow diagramming |
 
 ---
 
