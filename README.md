@@ -79,7 +79,7 @@ Unlike a fully cloud-hosted deployment, this lab runs the **Windows 10 endpoint*
    - Deployed the Windows Wazuh Agent via the dashboard-generated PowerShell command and started `WazuhSvc`.
    - Confirmed the Windows 10 agent appears as **Active** in the Wazuh Dashboard.
 
-<details open>
+<details>
 <summary><b>Slide 1: Active Wazuh-Agent </b></summary>
 
 <img width="1917" height="977" alt="wazuh-active-agent" src="https://github.com/user-attachments/assets/5664595b-ddbc-465b-91e6-ce78ee0c20f9" />
@@ -95,13 +95,13 @@ Unlike a fully cloud-hosted deployment, this lab runs the **Windows 10 endpoint*
 4. Created custom rule `100002` (level `15`, MITRE `T1003`) in `local_rules.xml` matching `OriginalFileName` with PCRE2 `(?i)mimikatz` so renamed binaries still trigger the alert.
 5. Tested evasion by renaming `mimikatz.exe` and confirmed rule `100002` triggered in **Security Events**.
 
-<details open>
+<details>
 <summary><b>Slide 1: Custom Rule for detecting mimikatz </b></summary>
 
 <img width="1917" height="826" alt="custom-rule" src="https://github.com/user-attachments/assets/cb683517-daf4-4ddc-bd86-bc13db5cc1e5" />
 </details>
 
-<details open>
+<details>
 <summary><b>Slide 1: Detected and generated alert's for mimikatz </b></summary>
 
 <img width="1901" height="971" alt="mimikatz-detection" src="https://github.com/user-attachments/assets/4c75320d-fc88-4a8d-a334-02aa25ee25bf" />
@@ -129,7 +129,7 @@ Unlike a fully cloud-hosted deployment, this lab runs the **Windows 10 endpoint*
 5. **Analyst Email Notification:**
    - Connected the **Email** app in Shuffler to send the alert timestamp, title, and host name to the SOC analyst inbox.
 
-<details open>
+<details>
 <summary><b>Slide 1: Shuffler.io Workflow </b></summary>
 
 <img width="1892" height="966" alt="image" src="https://github.com/user-attachments/assets/e5c96aa4-b253-46f8-ba65-ace3017dc4ae" />
@@ -153,7 +153,7 @@ Unlike a fully cloud-hosted deployment, this lab runs the **Windows 10 endpoint*
 <details>
 <summary><b>Slide 2: SOC-Email </b></summary>
 
-<img width="720" height="1615" alt="SOC-email" src="https://github.com/user-attachments/assets/a36e4e3e-1926-4dd0-86d2-940545fd3b1a" />
+<img width="320" height="1615" alt="SOC-email" src="https://github.com/user-attachments/assets/a36e4e3e-1926-4dd0-86d2-940545fd3b1a" />
 
 </details>
 
