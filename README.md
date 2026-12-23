@@ -59,7 +59,7 @@ Unlike a fully cloud-hosted deployment, this lab runs the **Windows 10 endpoint*
 2. **Wazuh Server VM:** Installed Wazuh (Indexer, Server, and Dashboard) on a local Ubuntu VM. Saved the generated `admin` and `wazuh` API credentials.
 3. **TheHive VM:** Installed prerequisites in order on a local Ubuntu VM: **Java → Cassandra → Elasticsearch → TheHive**.
 
-<details open>
+<details>
 <summary><b>Slide 1: Sysmon Log Monitoring </b></summary>
 
 <img width="1024" alt="sysmon-active-agent" src="https://github.com/user-attachments/assets/64e6edc6-3057-423d-b16a-38818d5d0935" />
@@ -102,7 +102,7 @@ Unlike a fully cloud-hosted deployment, this lab runs the **Windows 10 endpoint*
 </details>
 
 <details>
-<summary><b>Slide 1: Detected and generated alert's for mimikatz </b></summary>
+<summary><b>Slide 1: Detected and generated alerts for mimikatz </b></summary>
 
 <img width="1901" height="971" alt="mimikatz-detection" src="https://github.com/user-attachments/assets/4c75320d-fc88-4a8d-a334-02aa25ee25bf" />
 </details>
@@ -136,7 +136,7 @@ Unlike a fully cloud-hosted deployment, this lab runs the **Windows 10 endpoint*
 
 </details>
 
-<details>
+<details open>
 <summary><b>Slide 2: TheHive-Alert </b></summary>
 
 <img width="1900" height="922" alt="Screenshot 2026-12-23 171148" src="https://github.com/user-attachments/assets/4c8e97e8-fcec-447d-8240-27d4176d0f7f" />
