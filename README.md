@@ -58,7 +58,10 @@ Unlike a fully cloud-hosted deployment, this lab runs the **Windows 10 endpoint*
 2. **Wazuh Server VM:** Installed Wazuh (Indexer, Server, and Dashboard) on a local Ubuntu VM. Saved the generated `admin` and `wazuh` API credentials.
 3. **TheHive VM:** Installed prerequisites in order on a local Ubuntu VM: **Java → Cassandra → Elasticsearch → TheHive**.
 
-> **Figure 2:** *[Describe your screenshot — e.g., Local VMs running in VirtualBox and Sysmon Operational logs in Event Viewer.]*
+<img width="1024" height="768" alt="sysmon-active-agent" src="https://github.com/user-attachments/assets/64e6edc6-3057-423d-b16a-38818d5d0935" />
+
+
+> **Figure 2:** *Active Sysmon In Win10*
 
 ---
 
