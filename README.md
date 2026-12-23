@@ -90,7 +90,13 @@ Unlike a fully cloud-hosted deployment, this lab runs the **Windows 10 endpoint*
 4. Created custom rule `100002` (level `15`, MITRE `T1003`) in `local_rules.xml` matching `OriginalFileName` with PCRE2 `(?i)mimikatz` so renamed binaries still trigger the alert.
 5. Tested evasion by renaming `mimikatz.exe` and confirmed rule `100002` triggered in **Security Events**.
 
-> **Figure 4:** *[Describe your screenshot — e.g., Custom alert ID 100002 firing in Wazuh even after renaming the executable.]*
+<img width="1917" height="826" alt="custom-rule" src="https://github.com/user-attachments/assets/cb683517-daf4-4ddc-bd86-bc13db5cc1e5" />
+
+> **Figure 4:** *Ref-1 : Custom Rule for detecting mimikatz.*
+
+<img width="1901" height="971" alt="mimikatz-detection" src="https://github.com/user-attachments/assets/4c75320d-fc88-4a8d-a334-02aa25ee25bf" />
+
+> **Figure 5:** *Ref-2 : Detected and generated an alert for mimikatz*
 
 ---
 
