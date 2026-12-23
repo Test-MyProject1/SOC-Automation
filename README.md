@@ -92,11 +92,11 @@ Unlike a fully cloud-hosted deployment, this lab runs the **Windows 10 endpoint*
 
 <img width="1917" height="826" alt="custom-rule" src="https://github.com/user-attachments/assets/cb683517-daf4-4ddc-bd86-bc13db5cc1e5" />
 
-> **Figure 4:** *Ref-1 : Custom Rule for detecting mimikatz.*
+> **Figure 4:** *Ref-1 : Custom Rule for detecting mimikatz.^*
 
 <img width="1901" height="971" alt="mimikatz-detection" src="https://github.com/user-attachments/assets/4c75320d-fc88-4a8d-a334-02aa25ee25bf" />
 
-> **Figure 5:** *Ref-2 : Detected and generated an alert for mimikatz*
+> **Figure 5:** *Ref-2 : Detected and generated an alert for mimikatz.^*
 
 ---
 
