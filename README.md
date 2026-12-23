@@ -76,7 +76,9 @@ Unlike a fully cloud-hosted deployment, this lab runs the **Windows 10 endpoint*
    - Deployed the Windows Wazuh Agent via the dashboard-generated PowerShell command and started `WazuhSvc`.
    - Confirmed the Windows 10 agent appears as **Active** in the Wazuh Dashboard.
 
-> **Figure 3:** *[Describe your screenshot — e.g., Active Windows 10 agent connected in the Wazuh Dashboard.]*
+<img width="1917" height="977" alt="wazuh-active-agent" src="https://github.com/user-attachments/assets/5664595b-ddbc-465b-91e6-ce78ee0c20f9" />
+
+> **Figure 3:** *Active Windows 10 agent connected in the Wazuh Dashboard.*
 
 ---
 
@@ -134,4 +136,3 @@ Unlike a fully cloud-hosted deployment, this lab runs the **Windows 10 endpoint*
 ## References
 
 - **SOC Automation Project (Home Lab) Series (MyDFIR):** [Part 1](https://www.youtube.com/watch?v=XR3eamn8ydQ) · [Part 2](https://www.youtube.com/watch?v=YxpUx0czgx4) · [Part 3](https://www.youtube.com/watch?v=VuSKMPRXN1M) · [Part 4](https://www.youtube.com/watch?v=amTtlN3uvFU) · [Part 5](https://www.youtube.com/watch?v=GNXK00QapjQ)
-- **GitHub Portfolio Guide (MyDFIR):** [Create a Cybersecurity Portfolio on Github](https://www.youtube.com/watch?v=p59B-I67yf8)
