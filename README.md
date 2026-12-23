@@ -4,7 +4,7 @@
 
 Design, deploy, and automate a hybrid Security Operations Center (SOC) home lab that collects Windows endpoint telemetry, detects credential-dumping activity (Mimikatz, MITRE ATT&CK `T1003`), enriches indicators of compromise (IOCs) through VirusTotal, creates triage-ready alerts in TheHive, and notifies a SOC analyst via email.
 
-Unlike a fully cloud-hosted deployment, this lab runs the **Windows 10 endpoint**, **Wazuh Manager**, and **TheHive** locally on virtual machines while **Shuffle SOAR**, **VirusTotal**, and **email alerting** run in the cloud. An **ngrok** HTTPS tunnel securely bridges the gap so Shuffle Cloud can reach the local TheHive API without exposing raw private IPs.
+Unlike a fully cloud-hosted deployment, this lab runs the **Windows 10 endpoint**, **Wazuh Manager**, and **TheHive** locally on virtual machines while **Shuffler SOAR**, **VirusTotal**, and **email alerting** run in the cloud. An **ngrok** HTTPS tunnel securely bridges the gap so Shuffler Cloud can reach the local TheHive API without exposing raw private IPs.
 
 ---
 
@@ -15,9 +15,9 @@ Unlike a fully cloud-hosted deployment, this lab runs the **Windows 10 endpoint*
 - Installing and tuning **Sysmon** on Windows 10.
 - Writing custom **Wazuh detection rules** in `local_rules.xml` targeting `OriginalFileName` (evasion-resistant detection mapped to MITRE ATT&CK `T1003`)
 - Enabling Wazuh full log archiving (`<logall>`, Filebeat `archives`, `wazuh-archives-*` index pattern)
-- Building automated SOAR workflows in **Shuffle** with webhooks, regex hash parsing and email notifications
+- Building automated SOAR workflows in **Shuffler** with webhooks, regex hash parsing and email notifications
 - Exposing a local lab service safely to a cloud SOAR platform using an **ngrok** HTTPS tunnel
-- Troubleshooting real-world integration failures (Elasticsearch JVM memory, Shuffle webhook URL formatting, VirusTotal API v3 endpoint mismatch)
+- Troubleshooting real-world integration failures (Elasticsearch JVM memory, Shuffler webhook URL formatting, VirusTotal API v3 endpoint mismatch)
 
 ---
 
@@ -27,10 +27,10 @@ Unlike a fully cloud-hosted deployment, this lab runs the **Windows 10 endpoint*
 | :--- | :--- | :--- |
 | **VirtualBox** | Local Host | Hypervisor running the Windows 10, Wazuh, and TheHive virtual machines |
 | **Windows 10 + Sysmon** | Local VM | Target endpoint generating rich process-creation telemetry (Event ID `1`) |
-| **Wazuh (SIEM / XDR)** | Local VM | Collects agent logs, triggers custom detection rule `100002`, and sends alerts to Shuffle via webhook |
-| **TheHive** | Local VM (Port `9000`) | Case management system receiving enriched alerts from Shuffle |
-| **ngrok** | Local VM / Host → Edge | Creates a public HTTPS domain that forwards Shuffle Cloud requests to local TheHive (`localhost:9000`) |
-| **Shuffle** | Cloud (`shuffle.io`) | SOAR platform orchestrating webhook ingestion, hash extraction, enrichment, case creation, and email |
+| **Wazuh (SIEM / XDR)** | Local VM | Collects agent logs, triggers custom detection rule `100002`, and sends alerts to Shuffler via webhook |
+| **TheHive** | Local VM (Port `9000`) | Case management system receiving enriched alerts from Shuffler |
+| **ngrok** | Local VM / Host → Edge | Creates a public HTTPS domain that forwards Shuffler Cloud requests to local TheHive (`localhost:9000`) |
+| **Shuffler** | Cloud (`shuffler.io`) | SOAR platform orchestrating webhook ingestion, hash extraction, enrichment, case creation, and email |
 | **VirusTotal API v3** | Cloud | Threat intelligence enrichment returning file hash reputation scores |
 | **Email Service** | Cloud | Delivers analyst alert notifications (and optional approval prompts for Active Response) |
 | **Mermaid** | Browser | Logical architecture and data-flow diagramming |
@@ -42,7 +42,7 @@ Unlike a fully cloud-hosted deployment, this lab runs the **Windows 10 endpoint*
 ### Step 1 — Architecture & Data Flow Diagram
 
 1. Used Gemini AI to create a workflow diagram specific to the SOC-Automation project.
-2. Positioned **ngrok** on the boundary to illustrate how Shuffle Cloud reaches the local TheHive API (port `9000`) while outbound alerts from Wazuh go straight to Shuffle over HTTPS.
+2. Positioned **ngrok** on the boundary to illustrate how Shuffler Cloud reaches the local TheHive API (port `9000`) while outbound alerts from Wazuh go straight to Shuffler over HTTPS.
 
 <details open>
 <summary><b>Slide 1: Workflow Diagram</b></summary>
@@ -110,7 +110,7 @@ Unlike a fully cloud-hosted deployment, this lab runs the **Windows 10 endpoint*
 
 ---
 
-### Step 5 — ngrok Tunnel & Shuffle SOAR Automation
+### Step 5 — ngrok Tunnel & Shuffler SOAR Automation
 
 1. **ngrok Tunnel (Local TheHive → Cloud):**
    - Created an ngrok account and static domain.
@@ -118,16 +118,16 @@ Unlike a fully cloud-hosted deployment, this lab runs the **Windows 10 endpoint*
      ```bash
      ngrok http 9000 --url https://***-***-***.ngrok-free.dev
      ```
-2. **Wazuh → Shuffle Webhook:**
-   - Created a workflow in **Shuffle** with a **Webhook** trigger and added the `<integration>` block to Wazuh's `/var/ossec/etc/ossec.conf` filtering `<rule_id>100002</rule_id>`.
+2. **Wazuh → Shuffler Webhook:**
+   - Created a workflow in **Shuffler** with a **Webhook** trigger and added the `<integration>` block to Wazuh's `/var/ossec/etc/ossec.conf` filtering `<rule_id>100002</rule_id>`.
 3. **SHA-256 Parsing & VirusTotal Enrichment:**
    - Added a **Regex Capture Group** node to strip the `SHA256=` prefix before sending the hash to **VirusTotal API v3**.
    - Verified reputation output under `body.data.attributes.last_analysis_stats.malicious`.
-4. **TheHive 5 Alert Creation:**
-   - Authenticated the **TheHive 5** app in Shuffle using the SOAR service account API key and `https://<YOUR_NGROK_DOMAIN>` (no `:9000` port appended).
+4. **TheHive Alert Creation:**
+   - Authenticated the **TheHive** app in Shuffler using the SOAR service account API key and `https://<YOUR_NGROK_DOMAIN>` (no `:9000` port appended).
    - Configured **Create Alert** with timestamp, host, user, PID, command line, MITRE tag `T1003`, source `Wazuh`, and source reference `100002`.
 5. **Analyst Email Notification:**
-   - Connected the **Email** app in Shuffle to send the alert timestamp, title, and host name to the SOC analyst inbox.
+   - Connected the **Email** app in Shuffler to send the alert timestamp, title, and host name to the SOC analyst inbox.
 
 <details open>
 <summary><b>Slide 1: Shuffler.io Workflow </b></summary>
@@ -153,7 +153,7 @@ Unlike a fully cloud-hosted deployment, this lab runs the **Windows 10 endpoint*
 <details>
 <summary><b>Slide 2: SOC-Email </b></summary>
 
-<img width="320" height="1615" alt="SOC-email" src="https://github.com/user-attachments/assets/a36e4e3e-1926-4dd0-86d2-940545fd3b1a" />
+<img width="720" height="1615" alt="SOC-email" src="https://github.com/user-attachments/assets/a36e4e3e-1926-4dd0-86d2-940545fd3b1a" />
 
 </details>
 
@@ -167,7 +167,7 @@ Unlike a fully cloud-hosted deployment, this lab runs the **Windows 10 endpoint*
 | No Mimikatz logs visible in Wazuh Dashboard | Wazuh only indexes rule-matched alerts by default | Enabled `<logall>` / `<logall_json>`, turned on Filebeat `archives`, and added `wazuh-archives-*` index pattern |
 | Shuffler webhook received no events | Duplicate `http://https://` scheme in `<hook_url>` | Fixed `<hook_url>` in `ossec.conf` to use a single `https://` scheme and restarted `wazuh-manager` |
 | VirusTotal returned HTTP `404` | Shuffler default app queried `/api/v3/files/report` | Forked the VirusTotal app in Shuffler and updated the endpoint to `/api/v3/files/{id}` |
-| Shuffler.io → TheHive stopped working after new ngrok domain | Old domain cached in Shuffler auth, or tunnel offline / URL included `:9000` | Verified local `localhost:9000`, ran `ngrok http 9000 --url https://******.ngrok-free.dev`, updated Shuffle auth to `https://<NEW_DOMAIN>` , and re-saved workflow |
+| Shuffler.io → TheHive stopped working after new ngrok domain | Old domain cached in Shuffler auth, or tunnel offline / URL included `:9000` | Verified local `localhost:9000`, ran `ngrok http 9000 --url https://******.ngrok-free.dev`, updated Shuffler auth to `https://<NEW_DOMAIN>` , and re-saved workflow |
 
 ---
 
