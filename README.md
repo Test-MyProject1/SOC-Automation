@@ -103,10 +103,10 @@ Unlike a fully cloud-hosted deployment, this lab runs the **Windows 10 endpoint*
 ### Step 5 — ngrok Tunnel & Shuffle SOAR Automation
 
 1. **ngrok Tunnel (Local TheHive → Cloud):**
-   - Created an ngrok account and static domain (`https://<NGROK_DOMAIN>`).
+   - Created an ngrok account and static domain.
    - Started the tunnel pointing to TheHive on port `9000`:
      ```bash
-     ngrok http --url=<NGROK_DOMAIN> 9000
+     ngrok http 9000 --url https://***-***-***.ngrok-free.dev
      ```
 2. **Wazuh → Shuffle Webhook:**
    - Created a workflow in **Shuffle** with a **Webhook** trigger and added the `<integration>` block to Wazuh's `/var/ossec/etc/ossec.conf` filtering `<rule_id>100002</rule_id>`.
