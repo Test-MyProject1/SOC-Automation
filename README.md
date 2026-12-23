@@ -33,7 +33,7 @@ Unlike a fully cloud-hosted deployment, this lab runs the **Windows 10 endpoint*
 | **Shuffle** | Cloud (`shuffle.io`) | SOAR platform orchestrating webhook ingestion, hash extraction, enrichment, case creation, and email |
 | **VirusTotal API v3** | Cloud | Threat intelligence enrichment returning file hash reputation scores |
 | **Email Service** | Cloud | Delivers analyst alert notifications (and optional approval prompts for Active Response) |
-| **mermaid** | Browser | Logical architecture and data-flow diagramming |
+| **Mermaid** | Browser | Logical architecture and data-flow diagramming |
 
 ---
 
@@ -56,7 +56,7 @@ Unlike a fully cloud-hosted deployment, this lab runs the **Windows 10 endpoint*
 
 1. **Windows 10 Client VM:** Created in VirtualBox and installed **Sysmon** (`Sysmon64.exe -i sysmonconfig.xml`). Verified `Sysmon64` is running in **Services** and logging under **Event Viewer → Microsoft → Windows → Sysmon → Operational**.
 2. **Wazuh Server VM:** Installed Wazuh (Indexer, Server, and Dashboard) on a local Ubuntu VM. Saved the generated `admin` and `wazuh` API credentials.
-3. **TheHive 5 VM:** Installed prerequisites in order on a local Ubuntu VM: **Java → Cassandra → Elasticsearch → TheHive 5**.
+3. **TheHive VM:** Installed prerequisites in order on a local Ubuntu VM: **Java → Cassandra → Elasticsearch → TheHive**.
 
 > **Figure 2:** *[Describe your screenshot — e.g., Local VMs running in VirtualBox and Sysmon Operational logs in Event Viewer.]*
 
