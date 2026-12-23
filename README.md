@@ -130,22 +130,32 @@ Unlike a fully cloud-hosted deployment, this lab runs the **Windows 10 endpoint*
    - Connected the **Email** app in Shuffle to send the alert timestamp, title, and host name to the SOC analyst inbox.
 
 <details open>
-<summary><b>Slide 1: Sysmon Active Agent</b></summary>
+<summary><b>Slide 1: Shuffle Workflow </b></summary>
 
-<img width="1024" alt="sysmon-active-agent" src="https://github.com/user-attachments/assets/64e6edc6-3057-423d-b16a-38818d5d0935" />
+<img width="1892" height="966" alt="image" src="https://github.com/user-attachments/assets/e5c96aa4-b253-46f8-ba65-ace3017dc4ae" />
+
 </details>
 
 <details>
-<summary><b>Slide 2: Wazuh Active Agent</b></summary>
+<summary><b>Slide 2: TheHive-Alert </b></summary>
 
-<img width="1024" alt="wazuh-active-agent" src="https://github.com/user-attachments/assets/5664595b-ddbc-465b-91e6-ce78ee0c20f9" />
+<img width="1900" height="922" alt="Screenshot 2026-12-23 171148" src="https://github.com/user-attachments/assets/4c8e97e8-fcec-447d-8240-27d4176d0f7f" />
+
 </details>
 
-> **Figure 5:** *[Describe your screenshot — e.g., Completed Shuffle SOAR workflow showing green execution status across all nodes.]*
+<details>
+<summary><b>Slide 2: Alert-Details </b></summary>
 
-> **Figure 6:** *[Describe your screenshot — e.g., Automated alert created inside TheHive 5 with enriched host/process metadata.]*
+<img width="1917" height="942" alt="alert-details" src="https://github.com/user-attachments/assets/92803d25-dbd0-4fb6-9af8-9b422d8d6266" />
 
-> **Figure 7:** *[Describe your screenshot — e.g., Email notification received by the SOC analyst.]*
+</details>
+
+<details>
+<summary><b>Slide 2: SOC-Email </b></summary>
+
+<img width="720" height="1615" alt="SOC-email" src="https://github.com/user-attachments/assets/a36e4e3e-1926-4dd0-86d2-940545fd3b1a" />
+
+</details>
 
 ---
 
