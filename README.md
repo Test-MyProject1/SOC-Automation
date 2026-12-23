@@ -130,7 +130,7 @@ Unlike a fully cloud-hosted deployment, this lab runs the **Windows 10 endpoint*
    - Connected the **Email** app in Shuffle to send the alert timestamp, title, and host name to the SOC analyst inbox.
 
 <details open>
-<summary><b>Slide 1: Shuffle Workflow </b></summary>
+<summary><b>Slide 1: Shuffler.io Workflow </b></summary>
 
 <img width="1892" height="966" alt="image" src="https://github.com/user-attachments/assets/e5c96aa4-b253-46f8-ba65-ace3017dc4ae" />
 
@@ -153,7 +153,7 @@ Unlike a fully cloud-hosted deployment, this lab runs the **Windows 10 endpoint*
 <details>
 <summary><b>Slide 2: SOC-Email </b></summary>
 
-<img width="720" height="1615" alt="SOC-email" src="https://github.com/user-attachments/assets/a36e4e3e-1926-4dd0-86d2-940545fd3b1a" />
+<img width="320" height="1615" alt="SOC-email" src="https://github.com/user-attachments/assets/a36e4e3e-1926-4dd0-86d2-940545fd3b1a" />
 
 </details>
 
@@ -165,9 +165,9 @@ Unlike a fully cloud-hosted deployment, this lab runs the **Windows 10 endpoint*
 | :--- | :--- | :--- |
 | TheHive login fails / API unreachable | Elasticsearch crashed from memory pressure | Configured a 2 GB heap limit in `/etc/elasticsearch/jvm.options.d/jvm.options` and restarted Elasticsearch |
 | No Mimikatz logs visible in Wazuh Dashboard | Wazuh only indexes rule-matched alerts by default | Enabled `<logall>` / `<logall_json>`, turned on Filebeat `archives`, and added `wazuh-archives-*` index pattern |
-| Shuffle webhook received no events | Duplicate `http://https://` scheme in `<hook_url>` | Fixed `<hook_url>` in `ossec.conf` to use a single `https://` scheme and restarted `wazuh-manager` |
-| VirusTotal returned HTTP `404` | Shuffle default app queried `/api/v3/files/report` | Forked the VirusTotal app in Shuffle and updated the endpoint to `/api/v3/files/{id}` |
-| Shuffle → TheHive stopped working after new ngrok domain | Old domain cached in Shuffle auth, or tunnel offline / URL included `:9000` | Verified local `localhost:9000`, ran `ngrok http --url=<NEW_DOMAIN> 9000`, updated Shuffle auth to `https://<NEW_DOMAIN>` (no port), and re-saved workflow |
+| Shuffler webhook received no events | Duplicate `http://https://` scheme in `<hook_url>` | Fixed `<hook_url>` in `ossec.conf` to use a single `https://` scheme and restarted `wazuh-manager` |
+| VirusTotal returned HTTP `404` | Shuffler default app queried `/api/v3/files/report` | Forked the VirusTotal app in Shuffler and updated the endpoint to `/api/v3/files/{id}` |
+| Shuffler.io → TheHive stopped working after new ngrok domain | Old domain cached in Shuffler auth, or tunnel offline / URL included `:9000` | Verified local `localhost:9000`, ran `ngrok http 9000 --url https://******.ngrok-free.dev`, updated Shuffle auth to `https://<NEW_DOMAIN>` , and re-saved workflow |
 
 ---
 
