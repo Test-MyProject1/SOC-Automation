@@ -124,7 +124,7 @@ Unlike a fully cloud-hosted deployment, this lab runs the **Windows 10 endpoint*
    - Added a **Regex Capture Group** node to strip the `SHA256=` prefix before sending the hash to **VirusTotal API v3**.
    - Verified reputation output under `body.data.attributes.last_analysis_stats.malicious`.
 4. **TheHive Alert Creation:**
-   - Authenticated the **TheHive** app in Shuffler using the SOAR service account API key and `https://<YOUR_NGROK_DOMAIN>` (no `:9000` port appended).
+   - Authenticated the **TheHive** app in Shuffler using the SOAR service account API key and `https://<NGROK_DOMAIN>` (no `:9000` port appended).
    - Configured **Create Alert** with timestamp, host, user, PID, command line, MITRE tag `T1003`, source `Wazuh`, and source reference `100002`.
 5. **Analyst Email Notification:**
    - Connected the **Email** app in Shuffler to send the alert timestamp, title, and host name to the SOC analyst inbox.
