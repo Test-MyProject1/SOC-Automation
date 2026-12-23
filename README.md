@@ -44,11 +44,12 @@ Unlike a fully cloud-hosted deployment, this lab runs the **Windows 10 endpoint*
 1. Used Gemini AI to create a workflow diagram specific to the SOC-Automation project.
 2. Positioned **ngrok** on the boundary to illustrate how Shuffle Cloud reaches the local TheHive API (port `9000`) while outbound alerts from Wazuh go straight to Shuffle over HTTPS.
 
+<details open>
+<summary><b>Slide 1: Workflow Diagram</b></summary>
 
 <img width="1931" height="334" alt="workflow1" src="https://github.com/user-attachments/assets/0c77dd0a-6af7-4f95-9097-2eb3f7529b58" />
+</details>
 
-
-> **Figure 1:** Workflow Diagram.
 
 ---
 
@@ -58,10 +59,12 @@ Unlike a fully cloud-hosted deployment, this lab runs the **Windows 10 endpoint*
 2. **Wazuh Server VM:** Installed Wazuh (Indexer, Server, and Dashboard) on a local Ubuntu VM. Saved the generated `admin` and `wazuh` API credentials.
 3. **TheHive VM:** Installed prerequisites in order on a local Ubuntu VM: **Java → Cassandra → Elasticsearch → TheHive**.
 
-<img width="1024" height="768" alt="sysmon-active-agent" src="https://github.com/user-attachments/assets/64e6edc6-3057-423d-b16a-38818d5d0935" />
+<details open>
+<summary><b>Slide 1: Sysmon Log Monitoring </b></summary>
 
+<img width="1024" alt="sysmon-active-agent" src="https://github.com/user-attachments/assets/64e6edc6-3057-423d-b16a-38818d5d0935" />
+</details>
 
-> **Figure 2:** *Active Sysmon In Win10*
 
 ---
 
@@ -76,9 +79,11 @@ Unlike a fully cloud-hosted deployment, this lab runs the **Windows 10 endpoint*
    - Deployed the Windows Wazuh Agent via the dashboard-generated PowerShell command and started `WazuhSvc`.
    - Confirmed the Windows 10 agent appears as **Active** in the Wazuh Dashboard.
 
-<img width="1917" height="977" alt="wazuh-active-agent" src="https://github.com/user-attachments/assets/5664595b-ddbc-465b-91e6-ce78ee0c20f9" />
+<details open>
+<summary><b>Slide 1: Active Wazuh-Agent </b></summary>
 
-> **Figure 3:** *Active Windows 10 agent connected in the Wazuh Dashboard.*
+<img width="1917" height="977" alt="wazuh-active-agent" src="https://github.com/user-attachments/assets/5664595b-ddbc-465b-91e6-ce78ee0c20f9" />
+</details>
 
 ---
 
@@ -90,13 +95,18 @@ Unlike a fully cloud-hosted deployment, this lab runs the **Windows 10 endpoint*
 4. Created custom rule `100002` (level `15`, MITRE `T1003`) in `local_rules.xml` matching `OriginalFileName` with PCRE2 `(?i)mimikatz` so renamed binaries still trigger the alert.
 5. Tested evasion by renaming `mimikatz.exe` and confirmed rule `100002` triggered in **Security Events**.
 
-<img width="1917" height="826" alt="custom-rule" src="https://github.com/user-attachments/assets/cb683517-daf4-4ddc-bd86-bc13db5cc1e5" />
+<details open>
+<summary><b>Slide 1: Custom Rule for detecting mimikatz </b></summary>
 
-> **Figure 4:** *Ref-1 : Custom Rule for detecting mimikatz.^*
+<img width="1917" height="826" alt="custom-rule" src="https://github.com/user-attachments/assets/cb683517-daf4-4ddc-bd86-bc13db5cc1e5" />
+</details>
+
+<details open>
+<summary><b>Slide 1: Detected and generated alert's for mimikatz </b></summary>
 
 <img width="1901" height="971" alt="mimikatz-detection" src="https://github.com/user-attachments/assets/4c75320d-fc88-4a8d-a334-02aa25ee25bf" />
+</details>
 
-> **Figure 5:** *Ref-2 : Detected and generated an alert for mimikatz.^*
 
 ---
 
@@ -118,6 +128,18 @@ Unlike a fully cloud-hosted deployment, this lab runs the **Windows 10 endpoint*
    - Configured **Create Alert** with timestamp, host, user, PID, command line, MITRE tag `T1003`, source `Wazuh`, and source reference `100002`.
 5. **Analyst Email Notification:**
    - Connected the **Email** app in Shuffle to send the alert timestamp, title, and host name to the SOC analyst inbox.
+
+<details open>
+<summary><b>Slide 1: Sysmon Active Agent</b></summary>
+
+<img width="1024" alt="sysmon-active-agent" src="https://github.com/user-attachments/assets/64e6edc6-3057-423d-b16a-38818d5d0935" />
+</details>
+
+<details>
+<summary><b>Slide 2: Wazuh Active Agent</b></summary>
+
+<img width="1024" alt="wazuh-active-agent" src="https://github.com/user-attachments/assets/5664595b-ddbc-465b-91e6-ce78ee0c20f9" />
+</details>
 
 > **Figure 5:** *[Describe your screenshot — e.g., Completed Shuffle SOAR workflow showing green execution status across all nodes.]*
 
