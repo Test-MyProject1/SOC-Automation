@@ -60,7 +60,7 @@ Unlike a fully cloud-hosted deployment, this lab runs the **Windows 10 endpoint*
 3. **TheHive VM:** Installed prerequisites in order on a local Ubuntu VM: **Java → Cassandra → Elasticsearch → TheHive**.
 
 <details>
-<summary><b>Slide 1: Sysmon Log Monitoring </b></summary>
+<summary><b>Slide 2: Sysmon Log Monitoring </b></summary>
 
 <img width="1024" alt="sysmon-active-agent" src="https://github.com/user-attachments/assets/64e6edc6-3057-423d-b16a-38818d5d0935" />
 </details>
@@ -80,7 +80,7 @@ Unlike a fully cloud-hosted deployment, this lab runs the **Windows 10 endpoint*
    - Confirmed the Windows 10 agent appears as **Active** in the Wazuh Dashboard.
 
 <details>
-<summary><b>Slide 1: Active Wazuh-Agent </b></summary>
+<summary><b>Slide 3: Active Wazuh-Agent </b></summary>
 
 <img width="1917" height="977" alt="wazuh-active-agent" src="https://github.com/user-attachments/assets/5664595b-ddbc-465b-91e6-ce78ee0c20f9" />
 </details>
@@ -96,13 +96,13 @@ Unlike a fully cloud-hosted deployment, this lab runs the **Windows 10 endpoint*
 5. Tested evasion by renaming `mimikatz.exe` and confirmed rule `100002` triggered in **Security Events**.
 
 <details>
-<summary><b>Slide 1: Custom Rule for detecting mimikatz </b></summary>
+<summary><b>Slide 4: Custom Rule for detecting mimikatz </b></summary>
 
 <img width="1917" height="826" alt="custom-rule" src="https://github.com/user-attachments/assets/cb683517-daf4-4ddc-bd86-bc13db5cc1e5" />
 </details>
 
 <details>
-<summary><b>Slide 1: Detected and generated alerts for mimikatz </b></summary>
+<summary><b>Slide 5: Detected and generated alerts for mimikatz </b></summary>
 
 <img width="1901" height="971" alt="mimikatz-detection" src="https://github.com/user-attachments/assets/4c75320d-fc88-4a8d-a334-02aa25ee25bf" />
 </details>
@@ -130,28 +130,28 @@ Unlike a fully cloud-hosted deployment, this lab runs the **Windows 10 endpoint*
    - Connected the **Email** app in Shuffler to send the alert timestamp, title, and host name to the SOC analyst inbox.
 
 <details>
-<summary><b>Slide 1: Shuffler.io Workflow </b></summary>
+<summary><b>Slide 6: Shuffler.io Workflow </b></summary>
 
 <img width="1892" height="966" alt="image" src="https://github.com/user-attachments/assets/e5c96aa4-b253-46f8-ba65-ace3017dc4ae" />
 
 </details>
 
 <details open>
-<summary><b>Slide 2: TheHive-Alert </b></summary>
+<summary><b>Slide 7: TheHive-Alert </b></summary>
 
 <img width="1900" height="922" alt="Screenshot 2026-12-23 171148" src="https://github.com/user-attachments/assets/4c8e97e8-fcec-447d-8240-27d4176d0f7f" />
 
 </details>
 
 <details>
-<summary><b>Slide 2: Alert-Details </b></summary>
+<summary><b>Slide 8: Alert-Details </b></summary>
 
 <img width="1917" height="942" alt="alert-details" src="https://github.com/user-attachments/assets/92803d25-dbd0-4fb6-9af8-9b422d8d6266" />
 
 </details>
 
 <details>
-<summary><b>Slide 2: SOC-Email </b></summary>
+<summary><b>Slide 9: SOC-Email </b></summary>
 
 <img width="320" height="1615" alt="SOC-email" src="https://github.com/user-attachments/assets/a36e4e3e-1926-4dd0-86d2-940545fd3b1a" />
 
